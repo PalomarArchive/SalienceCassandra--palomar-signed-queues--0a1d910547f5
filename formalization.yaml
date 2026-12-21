@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Signed queues and three-test reconstruction"
+  description: >-
+    Each row offers two labeled integer increments. Sum the squared sums of
+    all nonempty contiguous windows over all labeled histories. Two inputs
+    give the same total after every common continuation exactly when their
+    current totals agree and so do the totals after separately appending
+    (0,0), (1,1) and (-1,-1). The input lengths may be unknown. A pair of
+    three-row examples agrees after every single append of the form (z,z)
+    while giving different current totals.
+  authors: ["Cassandra Gustafson"]
+  responsible_maintainers: ["Cassandra Gustafson"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15", "93B07"]
+
+sources:
+  - title: "Signed queues and three-test reconstruction"
+    authors: ["Cassandra Gustafson"]
+    id: "https://github.com/SalienceCassandra/signed-queues/blob/b6c6926bf1cc188c782360fccc2436cf3632c381/Signed_Queues.pdf"
+    type: "private research note"
+    location: "20 December 2026, pp. 1–2, Three tests with a known baseline and Why the baseline matters"
+    relationship: "formalizes"
+    note: >-
+      The private note and earlier Lean development record the same project.
+      The note is a provenance reference and may be inaccessible to readers.
+      The definitions, selected statements, witnesses and proofs are supplied
+      here in full. The prior note establishes no public priority.
+  - title: "Barycentric Lagrange Interpolation"
+    authors: ["Jean-Paul Berrut", "Lloyd N. Trefethen"]
+    type: "article"
+    id: "https://doi.org/10.1137/S0036144502417715"
+    location: "SIAM Review 46(3), 501–517 (2004), §2"
+    relationship: "background"
+    note: "Uniqueness of quadratic interpolation from three distinct nodes."
+  - title: "Notes on Equivalence and Minimization of Weighted Automata"
+    authors: ["Stefan Kiefer"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/2009.01217"
+    location: "arXiv:2009.01217 (2020), §4"
+    relationship: "background"
+    note: "The Hankel matrix of a series and the use of a column basis over a field for a finite alphabet."
+  - title: "A Nonlinear Predictive State Representation"
+    authors: ["Matthew R. Rudary", "Satinder P. Singh"]
+    type: "conference paper"
+    id: "https://papers.neurips.cc/paper_files/paper/2003/hash/72e6d3238361fe70f22fb0ac624a7072-Abstract.html"
+    location: "Advances in Neural Information Processing Systems 16 (NIPS 2003), §1"
+    relationship: "background"
+    note: "Conceptual comparison with predictions of future observations in controlled systems."
+
+related_formalizations:
+  - id: "https://github.com/SalienceCassandra/signed-queues/tree/b6c6926bf1cc188c782360fccc2436cf3632c381"
+    relationship: "adapts"
+    note: >-
+      Earlier private Lean 4.19.0 project by Cassandra Gustafson with ChatGPT
+      and Codex. Branch/SignedEdit.lean and Branch/Baseline.lean contain the
+      selected results. This edition gives self-contained proofs using Lean
+      Init, replacing the prior Mathlib-based implementation and omitting the
+      operation counter from the internal state.
+
+status:
+  scope: >-
+    Exact integer totals over all labeled histories of finite lists of
+    integer pairs, including the empty list. Continuations include the empty
+    list and arbitrary finite lists of pairs. The counterexample concerns
+    omission of the baseline with diagonal one-row probes. The results
+    concern equality of future scores. They do not recover individual
+    histories, establish global measurement minimality, assume reflection at
+    zero, or address runtime. Historical priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Elastic.BranchSigned.readings_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+    - declaration: "Elastic.BranchSigned.Baseline.tests_alone_insufficient"
+      file: "Solution.lean"
+      sorry_count: 0
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "Natural-language research dialogue, mathematical derivation, Lean 4.19.0, Mathlib and expository drafting."
+      prompting_notes: "Investigate cancellation, reconstruction and what common continuations can distinguish."
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.37.1, Lake, Lean core tactics, Python enumeration, literature searches and preparation of the statement and documentation."
+      prompting_notes: "Adapt the signed queue results to the Palomar format while preserving the full quantifiers and baseline example."
+  notes: >-
+    Cassandra Gustafson directed the inquiry in natural language and chose
+    the results to prepare. AI systems generated the mathematical arguments,
+    formal statements, proofs, code and exposition. The earlier record names
+    the tools without identifying every underlying model revision. Cost and
+    run times were not tracked across the project.
+
+fidelity:
+  divergences: >-
+    No known change to the two selected claims. The second theorem states
+    existence, with the explicit pair provided in the proof. The extended
+    arithmetic implementation, interior edit formulas and operation counts
+    of the earlier project are outside this formalization.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No independent human verification or separate mathematical peer review.
+    Development checks included local Lean compilation, inspection of the
+    axioms for both results, and numerical checks by direct enumeration.
+
+alignment:
+  namespace: "Elastic.BranchSigned"
+  statements:
+    - source: "Signed queues and three-test reconstruction, p. 1, Three tests with a known baseline"
+      lean: "Elastic.BranchSigned.readings_iff"
+      module: "Solution"
+      status: "proved"
+      note: "The four readings include the unchanged total. No equality of input lengths is assumed."
+    - source: "Signed queues and three-test reconstruction, p. 2, Why the baseline matters"
+      lean: "Elastic.BranchSigned.Baseline.tests_alone_insufficient"
+      module: "Solution"
+      status: "proved"
+      note: "The witnesses have totals 48 and 56. Equality of their diagonal tests holds for all integers."
+
+acknowledgements: "Lean and Lake developers, Palomar template authors, and the automation tools identified above."
